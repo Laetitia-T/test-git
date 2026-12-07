@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les seize fenêtres</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap">
+<style>
+/* Concept : affiche de nuit. Panneaux cadrés façon planche de BD, indigo profond, magenta électrique, touches de rouge, grain d'impression, et une guirlande lumineuse pour Noël. Thème sombre assumé. */
+:root {
+  --bg: #0a0614;
+  --panel: #130a2b;
+  --panel-2: #1b0f3d;
+   --blue: #363ff0;
+  --violet: #A936BD;
+  --magenta: #e044ff;
+  --pink: #A936BD;
+  --red: #ff4b3a;
+  --amber: #ffc24a;
+  --ink: #f6ecff;
+  --muted: #b09ae0;
+  --line: #a63bd9;
+  --font-display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --font-label: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(90% 50% at 85% 0%, rgba(90, 30, 190, .55), transparent 70%),
+    radial-gradient(70% 40% at 0% 30%, rgba(255, 47, 158, .18), transparent 70%);
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+  padding-block: 18px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: 40; pointer-events: none;
+  opacity: .22; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.wrap { max-width: 720px; margin: 0 auto; }
+.lights { width: 100%; height: auto; display: block; margin-bottom: 6px; overflow: visible; }
+.lights .bulb { transform-box: fill-box; }
+@media (prefers-reduced-motion: no-preference) {
+  .lights .bulb { animation: twinkle 2.6s ease-in-out infinite; }
+  @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+}
+.strip {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  border: 2px solid var(--line);
+  padding: 6px 12px;
+  font-family: var(--font-label); font-weight: 600; font-size: 14px;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--magenta);
+}
+.strip .stamp {
+  border: 2px solid var(--pink); border-radius: 999px; color: var(--pink);
+  padding: 0 12px; line-height: 1.5; white-space: nowrap; transform: rotate(-3deg);
+}
+.strip span { min-width: 0; }
+h1 {
+  font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(3.6rem, 19vw, 8.2rem); line-height: .86; letter-spacing: .005em;
+  color: var(--magenta);
+  margin: 14px 0 12px;
+  text-shadow: 3px 3px 0 var(--blue);
+}
+h1 span { display: block; color: var(--pink); }
+.lede {
+  margin: 0 0 14px; color: var(--ink); max-width: 56ch;
+  border-left: 4px solid var(--red); padding-left: 12px;
+}
+.status {
+  display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline;
+  margin: 0 0 18px; font-family: var(--font-label); font-weight: 500; font-size: 15px;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+}
+.status strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.facade {
+  border: 2px solid var(--line);
+  background: var(--panel);
+  padding: 12px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (min-width: 560px) {
+  .facade { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 18px; gap: 14px; }
+}
+.win {
+  appearance: none; cursor: pointer; font: inherit; color: inherit;
+  position: relative;
+  aspect-ratio: 3 / 4; min-width: 0;
+  border: 2px solid var(--line);
+  border-radius: 0;
+  background: var(--panel-2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; padding: 6px; text-align: center;
+}
+.win:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.win .n {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(2rem, 9vw, 4rem); line-height: .9; font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.win .t {
+  font-family: var(--font-label); font-weight: 600; font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted);
+}
+.win.locked { opacity: .6; cursor: not-allowed; border-style: dashed; }
+.win.ready {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 2px #A936BD, 0 0 26px -4px var(--pink);
+  background: linear-gradient(180deg, var(--panel-2), #2a1160);
+}
+.win.ready .t { color: var(--pink); }
+.win.opened {
+  border-color: var(--pink);
+  /* background: linear-gradient(165deg, var(--blue) 0%, var(--violet) 60%, #F60741 100%); */
+}
+.win.opened .n { color: #fff; }
+.win.opened .t { color: #fff; background: rgba(10, 6, 20, .55); padding: 1px 8px; }
+.win.today::after {
+  content: "aujourd'hui";
+  position: absolute; bottom: -11px; left: 50%; transform: translateX(-50%);
+  background: var(--red); color: #fff; font-family: var(--font-label); font-weight: 600; font-size: 11px;
+  letter-spacing: .08em; text-transform: uppercase; padding: 0 8px; white-space: nowrap;
+}
+.hat { position: absolute; top: -17px; right: -9px; width: 42px; height: auto; transform: rotate(14deg); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .win.ready { animation: pulse 3.2s ease-in-out infinite; }
+  /* @keyframes pulse { 50% { box-shadow: 0 0 0 2px rgba(255, 47, 158, .35), 0 0 36px 0 var(--pink); } } */
+}
+footer { margin-top: 28px; font-family: var(--font-label); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+footer a { color: var(--magenta); }
+.overlay {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(6, 3, 16, .82);
+  display: flex; align-items: center; justify-content: center;
+  padding-block: 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.overlay[hidden] { display: none; }
+.card {
+  background: var(--panel);
+  background-image: radial-gradient(100% 60% at 100% 0%, rgba(58, 54, 240, .45), transparent 70%);
+  width: 100%; max-width: 480px; max-height: 100%; overflow-y: auto;
+  border: 2px solid var(--pink);
+  box-shadow: 0 0 40px -6px var(--pink);
+  padding: 0 0 20px;
+}
+.card .top {
+  display: flex; justify-content: space-between; gap: 10px;
+  border-bottom: 2px solid var(--pink);
+  padding: 8px 16px;
+  font-family: var(--font-label); font-weight: 600; font-size: 14px;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--magenta);
+}
+.card .inner { padding: 18px 20px 0; }
+.card h2 {
+  font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(2.6rem, 11vw, 3.6rem); line-height: .9; color: var(--pink);
+  margin: 0 0 14px; text-wrap: balance;
+}
+.card p.body { margin: 0 0 16px; }
+.card p.sign { margin: 0 0 16px; font-family: var(--font-label); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.answer { margin: 0 0 16px; padding: 12px 14px; background: var(--panel-2); border-left: 4px solid var(--red); font-weight: 500; }
+.btn {
+  appearance: none; cursor: pointer; font-family: var(--font-label); font-weight: 600; font-size: 16px;
+  letter-spacing: .1em; text-transform: uppercase;
+  background: var(--pink); color: #14061f; border: 2px solid var(--pink);
+  padding: 8px 18px; border-radius: 0;
+}
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 45; pointer-events: none; }
+.music-btn { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 46; }
+.music-frame { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 52px); z-index: 46; width: 220px; height: 124px; border: 2px solid var(--pink); background: #000; }
+.win.shake { animation: shake .4s linear; }
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-3px, 1px) rotate(-1.5deg); }
+  40% { transform: translate(3px, -1px) rotate(1.5deg); }
+  60% { transform: translate(-2px, 0) rotate(-1deg); }
+  80% { transform: translate(2px, 1px) rotate(1deg); }
+}
+.card { position: relative; z-index: 1; }
+.card.pop { animation: pop .45s cubic-bezier(.2, 1.4, .4, 1) .3s both; }
+@keyframes pop { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.halo { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; z-index: 0; --c1: #a936bd; --c2: #e9b8ff; }
+.halo .spin { position: absolute; left: 0; top: 0; width: 0; height: 0; animation: haloSpin 70s linear infinite; }
+@keyframes haloSpin { to { transform: rotate(360deg); } }
+.halo .rays {
+  position: absolute; left: -70vmax; top: -70vmax; width: 140vmax; height: 140vmax; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, var(--c1) 0deg 6deg, transparent 6deg 18deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 50%);
+  mask-image: radial-gradient(circle, #000 0%, transparent 50%);
+  opacity: 0; animation: raysIn .9s ease-out forwards;
+}
+@keyframes raysIn { 0% { opacity: 0; transform: scale(.1); } 40% { opacity: .85; } 100% { opacity: .5; transform: scale(1); } }
+.halo .flash {
+  position: absolute; left: -160px; top: -160px; width: 320px; height: 320px; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, #c060ff 30%, var(--c1) 50%, transparent 72%);
+  opacity: 0; animation: flash 1s ease-out forwards;
+}
+@keyframes flash { 0% { opacity: 0; transform: scale(.2); } 30% { opacity: 1; transform: scale(1.6); } 100% { opacity: .15; transform: scale(3); } }
+.halo .spark {
+  position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--c2); box-shadow: 0 0 8px var(--c2);
+  opacity: 0; animation: spark .9s ease-out var(--s) forwards;
+}
+@keyframes spark { 0% { opacity: 1; transform: rotate(var(--a)) translateX(0) scale(1); } 100% { opacity: 0; transform: rotate(var(--a)) translateX(var(--d)) scale(.3); } }
+@media (prefers-reduced-motion: reduce) { .halo .spin { animation: none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <svg class="lights" id="lights" viewBox="0 0 720 46" aria-hidden="true"></svg>
+    <div class="strip">
+      <span>Belgique ⇄ France</span>
+      <span class="stamp">10 → 25 déc.</span>
+      <span>Noël 2026</span>
+    </div>
+    <h1>Les seize <span>fenêtres</span></h1>
+    <p class="lede">Pour Guillaume, mon oppa. Une nouvelle fenêtre s'allume chaque jour à partir du 10 décembre : un mot doux, un jeu ou une soirée à deux, même à distance.</p>
+    <p class="status" id="status" aria-live="polite"></p>
+  </header>
+
+  <main>
+    <div class="facade" id="facade"></div>
+  </main>
+
+  
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="halo" aria-hidden="true"><i class="spin"><i class="rays"></i></i><i class="flash"></i></div>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+    <div class="top"><span id="cardKind"></span><span id="cardDate"></span></div>
+    <div class="inner">
+      <h2 id="cardTitle"></h2>
+      <p class="body" id="cardBody"></p>
+      <p class="answer" id="cardAnswer" hidden></p>
+      <p class="sign">Laetitia</p>
+      <div class="row">
+        <button class="btn ghost" id="revealBtn" type="button" hidden>Voir la réponse</button>
+        <button class="btn" id="closeBtn" type="button">Refermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<canvas id="snow" hidden aria-hidden="true"></canvas>
+<button class="btn music-btn" id="musicBtn" type="button" aria-pressed="false">♪ Musique</button>
+
+<script>
+(function () {
+  var YEAR = 2026;
+  var KINDS = { msg: "Mot doux", jeu: "Jeu", duo: "À deux" };
+  var DAYS = [
+    { d: 10, k: "jeu", title: "Le jeu du code",
+      body: "Mission de départ : déchiffre ce message. Chaque chiffre est une lettre de l'alphabet (A = 1, B = 2, C = 3...). Les / séparent les mots : 10 5 / 20 / 1 9 13 5. Prends un papier, un stylo, et réponds avant de regarder la reponse ._.",
+      answer: "JE T'AIME. Oui, je commence fort dès le premier jour hihi (⁄ ⁄•⁄ω⁄•⁄ ⁄)" },
+    { d: 11, k: "duo", title: "Fast & Furious, ce soir",
+      body: "Tu voulais regarder un Fast & Furious : c'est ce soir ! Tu choisis lequel, et on lance en même temps en ligne. Snacks, plaid, et je te laisse m'expliquer comment les voitures font ça (ง'̀-'́)ง" },
+    { d: 12, k: "duo", title: "Une lettre pour toi",
+      body: "Ce soir, chacun écrit une lettre à l'autre, à la main ou sur ordinateur (si ta main préfère le clavier, c'est parfait). Pas besoin que ce soit long, juste soyons transparent et honnête. On se les confie pour Noël, ou on les garde pour quand on se verra." },
+    { d: 13, k: "jeu", title: "Choisi ton jeu !",
+      body: "Choisis un jeu : j'en ai deux à te proposer, demande moi de te les expliquer brièvement et tu choisis lequel on fait ce soir" },
+    { d: 14, k: "duo", title: "Un film, deux écrans",
+      body: "Ce soir, soirée film en ligne : Spider-Man : New Generation. On lance en même temps, chaussettes épaisses et boisson chaude obligatoires, personne n'aura froid et sûrement pas toi è_é !" },
+    { d: 15, k: "jeu", title: "Le quiz des dinosaures",
+      body: "Vrai ou faux : le T. rex a vécu plus près de nous dans le temps que du Stégosaure.",
+      answer: "Vrai. Le Stégosaure a vécu il y a environ 150 millions d'années, le T. rex il y a environ 68 millions : environ 80 millions d'années séparent les deux, contre environ 66 millions entre le T. rex et nous (⁠｡⁠•̀⁠ᴗ⁠-⁠)⁠✧" },
+    { d: 16, k: "msg", title: "Prends soin de ta main <3",
+      body: "Je pense à ta main. Aujourd'hui, j'ai envie que tu te repose, demande de l'aide sans culpabiliser et plains toi à longueur de journée si tu le souhaites. Je ne peux pas t'aider pour le moment, mais je t'envoie tout mon soutien, et je m'occuperai de toi dès que possible (⁠づ⁠｡⁠◕⁠‿⁠‿⁠◕⁠｡⁠)⁠づ !" },
+    { d: 17, k: "duo", title: "Puzzle en ligne",
+      body: "Ce soir, puzzle en ligne à deux. Tu choisis le thème (j'accepte TOUT même les plus compliqués !) appel vidéo allumé et on verra qui mettra le plus de pièce (ง'̀-'́)ง." },
+    { d: 18, k: "jeu", title: "Notre premier VRAI date",
+      body: "Quel film avons-nous vu au cinéma, lors de notre premier VRAI rendez-vous ? Réponds avant de regarder ಠ_ಠ.",
+      answer: "Obsession. Notre premier VRAI date, au cinéma. Si tu as bon : un câlin à la prochaine rencontre, et si tu as faux ! JE CASSE TOUT (ノಠ益ಠ)ノ彡┻━┻" },
+    { d: 19, k: "msg", title: "Les kilomètres ;-;",
+      body: "La frontière est grande entre nous. Pourtant, depuis juin, tu as pris une place immense dans mes journées. J'ai hâte du jour où on pourra de nouveau regarder un film côte à côte, sans écran entre nous (╥﹏╥)" },
+    { d: 20, k: "duo", title: "Un saut dans l'inconnu",
+      body: "Façon Miles, un petit saut ce soir : chacun dit à l'autre une chose qu'il aimerait oser l'an prochain. Et l'autre promet de le pousser, GeNtImEnT, pour qu'il s'y mette vraiment :3" },
+    { d: 21, k: "duo", title: "La nuit la plus longue",
+      body: "C'est le solstice d'hiver.. la nuit la plus longue de l'année. Ce soir, chacun s'installe au chaud de son côté : couverture, boisson brûlante!!! et (très important) appel vidéo (je peux pas me passer de te voir ;)). On reste ensemble!! (encore plus importante UwU) jusqu'à ce que l'un des deux s'endorme." },
+    { d: 22, k: "jeu", title: "Roberto à Noël",
+      body: "Vrai ou faux : Roberto, sera avec moi à Noël, et il a prévu de te faire un câlin.",
+      answer: "Vrai. Il est ravi de te connaître, c'est un petit coquin :3" },
+    { d: 23, k: "msg", title: "Un multivers entier",
+      body: "Dans le Spider-Verse, il y a des milliers de versions de chaque personne. Je ne sais pas dans combien d'univers on se rencontre, mais dans celui-ci, je suis vraiment heureuse de t'avoir trouvé - (⁄ ⁄•⁄ω⁄•⁄ ⁄)" },
+    { d: 24, k: "duo", title: "Klaus, la veille de Noël",
+      body: "Ce soir, on regarde Klaus : un film de mon enfance que j'ai énormément aimé. Je voulais le partager avec toi pour la veille de Noël. Lancement en même temps! cacao chaud et plaid à portée de main (j'ai trop hâte! Je sais que je vais beaucoup aimer cette soirée, et j'espere que toi aussi) (⁠≧⁠▽⁠≦⁠)" },
+    { d: 25, k: "msg", title: "Joyeux Noël, mon Guillaume <3",
+      body: "Dernière fenêtre. Merci d'avoir fait de ces mois à distance quelque chose de si doux. Mon vrai cadeau, je voudrais te le donner en personne DONC dis moi quand on se voit ☆: .｡. o(≧▽≦)o .｡.:☆ Avec tout mon cœur <3" }
+  ];
+
+  var HAT = '<svg class="hat" viewBox="0 0 44 40" aria-hidden="true"><path d="M5 31 Q9 6 33 4 Q28 18 40 31 Z" fill="var(--red)"/><rect x="2" y="29" width="40" height="9" rx="4.5" fill="#f6ecff"/><circle cx="34" cy="6" r="5.5" fill="#f6ecff"/></svg>';
+
+  function buildLights() {
+    var svg = document.getElementById("lights");
+    var W = 720, swags = 6, sw = W / swags;
+    var colors = ["var(--pink)", "var(--blue)", "var(--amber)", "var(--magenta)", "var(--red)"];
+    var d = "M0,6", bulbs = "", c = 0;
+    for (var i = 0; i < swags; i++) {
+      var x0 = i * sw, xc = x0 + sw / 2, x1 = x0 + sw;
+      d += " Q" + xc + ",38 " + x1 + ",6";
+      [0.18, 0.5, 0.82].forEach(function (t) {
+        var x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * xc + t * t * x1;
+        var y = (1 - t) * (1 - t) * 6 + 2 * (1 - t) * t * 38 + t * t * 6;
+        var col = colors[c % colors.length];
+        var delay = ((c * 0.37) % 2.6).toFixed(2);
+        bulbs += '<g class="bulb" style="animation-delay:-' + delay + 's">' +
+          '<circle cx="' + x.toFixed(1) + '" cy="' + (y + 7).toFixed(1) + '" r="10" style="fill:' + col + '" opacity=".35" filter="url(#glow)"/>' +
+          '<rect x="' + (x - 2).toFixed(1) + '" y="' + (y - 1).toFixed(1) + '" width="4" height="5" style="fill:var(--muted)"/>' +
+          '<ellipse cx="' + x.toFixed(1) + '" cy="' + (y + 8).toFixed(1) + '" rx="4" ry="5.5" style="fill:' + col + '"/></g>';
+        c++;
+      });
+    }
+    svg.innerHTML = '<defs><filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3.5"/></filter></defs>' +
+      '<path d="' + d + '" fill="none" style="stroke:var(--muted)" stroke-width="1.6"/>' + bulbs;
+  }
+
+  var facade = document.getElementById("facade");
+  var statusEl = document.getElementById("status");
+  var overlay = document.getElementById("overlay");
+  var $ = function (id) { return document.getElementById(id); };
+  var opened = {};
+  var lastFocus = null;
+
+  function isPreview() { return false; }
+  // function isPreview() { return true; }
+  function dayStart(d) { return new Date(YEAR, 11, d, 0, 0, 0); }
+  function isUnlocked(d) { return isPreview() || new Date() >= dayStart(d); }
+  function isToday(d) {
+    var n = new Date();
+    return n.getFullYear() === YEAR && n.getMonth() === 11 && n.getDate() === d;
+  }
+  function load() {
+    try { opened = JSON.parse(localStorage.getItem("fenetres-ouvertes") || "{}") || {}; } catch (e) { opened = {}; }
+  }
+  function save() {
+    if (isPreview()) return;
+    try { localStorage.setItem("fenetres-ouvertes", JSON.stringify(opened)); } catch (e) {}
+  }
+  function dateLabel(d) {
+    try {
+      return new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long" }).format(dayStart(d));
+    } catch (e) { return d + " décembre"; }
+  }
+  function setStatus(msg) { statusEl.innerHTML = msg; }
+  function updateStatus(custom) {
+    if (custom) { setStatus(custom); return; }
+    var count = 0;
+    DAYS.forEach(function (x) { if (opened[x.d]) count++; });
+    var now = new Date();
+    var first = dayStart(10);
+    if (!isPreview() && now < first) {
+      var days = Math.ceil((first - now) / 86400000);
+      setStatus("<span>Première fenêtre le 10 décembre, dans <strong>" + days + (days > 1 ? " jours" : " jour") + "</strong></span>");
+    } else {
+      setStatus("<span><strong>" + count + " / " + DAYS.length + "</strong> fenêtres ouvertes</span>");
+    }
+  }
+  function render() {
+    facade.innerHTML = "";
+    DAYS.forEach(function (x) {
+      var b = document.createElement("button");
+      b.type = "button";
+      var unlocked = isUnlocked(x.d);
+      var cls = "win";
+      if (!unlocked) cls += " locked";
+      else if (opened[x.d]) cls += " opened";
+      else cls += " ready";
+      if (isToday(x.d) && !isPreview()) cls += " today";
+      b.className = cls;
+      b.setAttribute("data-d", x.d);
+      b.setAttribute("aria-label", "Fenêtre du " + x.d + " décembre" + (unlocked ? "" : ", pas encore ouverte"));
+      var n = document.createElement("span"); n.className = "n"; n.textContent = x.d;
+      var t = document.createElement("span"); t.className = "t";
+      t.textContent = unlocked ? (opened[x.d] ? KINDS[x.k] : "à ouvrir") : "bientôt";
+      b.appendChild(n); b.appendChild(t);
+      if (x.d === 25) b.insertAdjacentHTML("beforeend", HAT);
+      facade.appendChild(b);
+    });
+    updateStatus();
+    updateSnow();
+  }
+  function openDay(d) {
+    var x = DAYS.filter(function (y) { return y.d === d; })[0];
+    if (!x) return;
+    if (!isUnlocked(d)) {
+      updateStatus("<span>Pas encore. Cette fenêtre s'ouvre le <strong>" + d + " décembre</strong></span>");
+      return;
+    }
+    if (animating) return;
+    var btn = facade.querySelector('[data-d="' + d + '"]');
+    if (reduceMotion || !btn) { showCard(x); return; }
+    animating = true;
+    btn.classList.add("shake");
+    setTimeout(function () {
+      btn.classList.remove("shake");
+      animating = false;
+      showCard(x);
+    }, 400);
+  }
+
+  /* La fenêtre tremble, puis la carte s'ouvre sur une lumière violette qui apparaît derrière elle. */
+  var animating = false;
+  function showCard(x) {
+    var d = x.d;
+    var halo = overlay.querySelector(".halo");
+    var oldSparks = halo.querySelectorAll(".spark");
+    for (var k = 0; k < oldSparks.length; k++) halo.removeChild(oldSparks[k]);
+    var count = d === 25 ? 34 : 22, sparks = "";
+    for (var i = 0; i < count; i++) {
+      var angle = Math.round((360 / count) * i + Math.random() * 12);
+      var dist = Math.round(110 + Math.random() * 190);
+      var delay = (Math.random() * 0.2).toFixed(2);
+      sparks += '<i class="spark" style="--a:' + angle + 'deg;--d:' + dist + 'px;--s:' + delay + 's"></i>';
+    }
+    halo.insertAdjacentHTML("beforeend", sparks);
+    $("cardKind").textContent = KINDS[x.k];
+    $("cardDate").textContent = dateLabel(d);
+    $("cardTitle").textContent = x.title;
+    $("cardBody").textContent = x.body;
+    var ans = $("cardAnswer"), rev = $("revealBtn");
+    ans.hidden = true;
+    if (x.answer) { ans.textContent = x.answer; rev.hidden = false; } else { rev.hidden = true; }
+    overlay.hidden = false;
+    var card = overlay.querySelector(".card");
+    card.classList.remove("pop");
+    void card.offsetWidth;
+    card.classList.add("pop");
+    lastFocus = document.activeElement;
+    $("closeBtn").focus();
+    opened[d] = true;
+    save();
+  }
+  function closeCard() {
+    overlay.hidden = true;
+    render();
+    if (lastFocus && lastFocus.getAttribute) {
+      var again = facade.querySelector('[data-d="' + lastFocus.getAttribute("data-d") + '"]');
+      if (again) again.focus();
+    }
+  }
+  facade.addEventListener("click", function (e) {
+    var b = e.target.closest(".win");
+    if (b) openDay(parseInt(b.getAttribute("data-d"), 10));
+  });
+  $("closeBtn").addEventListener("click", closeCard);
+  $("revealBtn").addEventListener("click", function () {
+    $("cardAnswer").hidden = false;
+    $("revealBtn").hidden = true;
+  });
+  overlay.addEventListener("click", function (e) { if (e.target === overlay) closeCard(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !overlay.hidden) closeCard(); });
+  window.addEventListener("hashchange", function () { overlay.hidden = true; render(); });
+
+  /* Neige : visible le 25 décembre (et en mode test). */
+  var snowCanvas = document.getElementById("snow");
+  var snowCtx = snowCanvas.getContext("2d");
+  var flakes = [], snowOn = false, snowRaf = 0;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function snowWanted() { return isPreview() || isToday(25); }
+  function sizeSnow() {
+    var dpr = window.devicePixelRatio || 1;
+    snowCanvas.width = Math.floor(window.innerWidth * dpr);
+    snowCanvas.height = Math.floor(window.innerHeight * dpr);
+    snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function makeFlakes() {
+    var count = Math.min(140, Math.round(window.innerWidth / 8));
+    flakes = [];
+    for (var i = 0; i < count; i++) {
+      flakes.push({
+        x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+        r: 1.2 + Math.random() * 2.8, v: 0.5 + Math.random() * 1.3,
+        a: Math.random() * Math.PI * 2, s: 0.4 + Math.random() * 0.8, o: 0.5 + Math.random() * 0.5
+      });
+    }
+  }
+  function drawSnow(move) {
+    var w = window.innerWidth, h = window.innerHeight;
+    snowCtx.clearRect(0, 0, w, h);
+    flakes.forEach(function (f) {
+      if (move) {
+        f.y += f.v; f.a += 0.015; f.x += Math.sin(f.a) * f.s;
+        if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+        if (f.x > w + 5) f.x = -5;
+        if (f.x < -5) f.x = w + 5;
+      }
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = "rgba(240,236,255," + f.o + ")";
+      snowCtx.fill();
+    });
+  }
+  function snowLoop() { drawSnow(true); snowRaf = requestAnimationFrame(snowLoop); }
+  function updateSnow() {
+    var want = snowWanted();
+    if (want && !snowOn) {
+      snowOn = true; sizeSnow(); makeFlakes(); snowCanvas.hidden = false;
+      if (reduceMotion) { drawSnow(false); } else { snowLoop(); }
+    } else if (!want && snowOn) {
+      snowOn = false; cancelAnimationFrame(snowRaf);
+      snowCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      snowCanvas.hidden = true;
+    }
+  }
+  window.addEventListener("resize", function () {
+    if (!snowOn) return;
+    sizeSnow(); makeFlakes();
+    if (reduceMotion) drawSnow(false);
+  });
+
+  /* Musique : un clic sur le bouton lance le lecteur YouTube (le navigateur interdit le son automatique). */
+  var MUSIC_ID = "1G7wl5xJUsg";
+  var musicBtn = document.getElementById("musicBtn");
+  var musicFrame = null;
+  musicBtn.addEventListener("click", function () {
+    if (musicFrame) {
+      musicFrame.parentNode.removeChild(musicFrame);
+      musicFrame = null;
+      musicBtn.textContent = "♪ Musique";
+      musicBtn.setAttribute("aria-pressed", "false");
+    } else {
+      musicFrame = document.createElement("iframe");
+      musicFrame.className = "music-frame";
+      musicFrame.title = "Musique";
+      musicFrame.allow = "autoplay; encrypted-media";
+      musicFrame.src = "https://www.youtube.com/embed/" + MUSIC_ID + "?autoplay=1&loop=1&playlist=" + MUSIC_ID + "&rel=0";
+      document.body.appendChild(musicFrame);
+      musicBtn.textContent = "♪ Couper";
+      musicBtn.setAttribute("aria-pressed", "true");
+    }
+  });
+
+  buildLights();
+  load();
+  render();
+})();
+</script>
+</body>
+</html>
